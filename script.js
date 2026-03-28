@@ -55,36 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         revealOnScroll.observe(el);
     });
 
-    /* 4. Form Gönderimi Simülasyonu */
-    const contactForm = document.querySelector('.contact-form');
-    if(contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.innerHTML;
-            
-            // Yükleniyor efekti
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
-            btn.style.opacity = '0.8';
-            btn.style.pointerEvents = 'none';
-
-            // 1.5 saniye sonra başarılı oldu simülasyonu
-            setTimeout(() => {
-                btn.innerHTML = '<i class="fas fa-check"></i> Mesaj İletildi!';
-                btn.style.background = '#28a745';
-                btn.style.color = 'white';
-                contactForm.reset();
-
-                // Butonu eski haline geri getir
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.style.background = '';
-                    btn.style.color = '';
-                    btn.style.opacity = '1';
-                    btn.style.pointerEvents = 'auto';
-                }, 3000);
-            }, 1500);
-        });
-    }
+    /* 4. Form Gönderimi Artık Formsubmit'e Yönlendirildi (Simülasyon iptal) */
+    // Sistem artık bilgileri doğrudan Formsubmit altyapısına yollayacaktır.
 
 });
